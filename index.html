@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التكنولوجية المتكاملة - صيانة الإلكترونيات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #121d2d 0%, #090e17 75%);
+      color: #ffffff;
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 90px;
+    }
+
+    /* الشريط العلوي */
+    header {
+      background-color: #0d1522;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+      padding: 16px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #00d4ff;
+    }
+
+    .logo svg {
+      width: 26px;
+      height: 26px;
+      stroke: #00d4ff;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    /* القسم الترحيبي */
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.35;
+      background: linear-gradient(90deg, #00e5ff, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #b8c4d4;
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #00b4d8, #0096c7);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 13px 30px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 180, 216, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 180, 216, 0.5);
+    }
+
+    /* قسم تحميل التطبيق */
+    .app-section {
+      margin-top: 45px;
+      background: rgba(16, 27, 43, 0.9);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-section h2 {
+      font-size: 1.5rem;
+      color: #00e5ff;
+      margin-bottom: 10px;
+    }
+
+    .app-section p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #00e5ff, #0077ff);
+      color: #06101c;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.08rem;
+      padding: 14px 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-download:hover {
+      transform: scale(1.03);
+    }
+
+    .download-stats {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #94a3b8;
+    }
+
+    .download-stats span {
+      color: #00e5ff;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* قسم الفيديوهات */
+    .videos-section {
+      margin-top: 55px;
+    }
+
+    .videos-section h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      width: 55px;
+      height: 4px;
+      background: #00d4ff;
+      border-radius: 4px;
+      margin: 0 auto 28px;
+    }
+
+    .video-card {
+      background: #101b2b;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: right;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 16px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .video-card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* زر واتساب العائم */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      width: 58px;
+      height: 58px;
+      background-color: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="logo">
+      <span>التكنولوجية المتكاملة</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+      <h1>صيانة واحترافية متكاملة للإلكترونيات</h1>
+      <p>
+        نقدم أفضل خدمات صيانة أجهزة الكمبيوتر، الشاشات، والجوالات بدقة عالية، مع توثيق كافة الأعمال عبر قناتنا التقنية.
+      </p>
+      <a href="https://wa.me/967700000000" target="_blank" class="btn-primary">
+        <span>احجز صيانة جهازك الآن</span>
+      </a>
+    </section>
+
+    <!-- قسم تحميل التطبيق + عداد التحميلات -->
+    <section class="app-section">
+      <h2>حمل تطبيقنا الرسمي للأندرويد</h2>
+      <p>تطبيق متكامل يجمع خدمات الصيانة، الشروحات التقنية، والتواصل المباشر في مكان واحد.</p>
+
+      <!-- ضع اسم ملف APK الصحيح مكان app.apk -->
+      <a href="/app.apk" download id="downloadAppBtn" class="btn-download">
+        <span>تحميل التطبيق (APK)</span>
+      </a>
+
+      <div class="download-stats">
+        عدد مرات التحميل: <span id="downloadCount">...</span>
+      </div>
+    </section>
+
+    <!-- قسم الفيديوهات -->
+    <section class="videos-section">
+      <h2>أحدث فيديوهات الصيانة من قناتي</h2>
+      <div class="divider"></div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <!-- استبدل VIDEO_ID بمعرف الفيديو الخاص بك على يوتيوب -->
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="شرح فحص واكتشاف الشورت بالبوردة" allowfullscreen></iframe>
+        </div>
+        <h3>شرح فحص واكتشاف الشورت بالبوردة</h3>
+        <p>خطوات عملية لاختبار المكونات باستخدام الملتيميتر وكشف القطع التالفة.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- زر واتساب العائم -->
+  <a href="https://wa.me/967700000000" target="_blank" class="whatsapp-float" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 32 32">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.786-1.78a12.74 12.74 0 0 0 6.118 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.42h-.004a10.6 10.6 0 0 1-5.402-1.48l-.388-.23-4.026 1.056 1.074-3.926-.252-.402a10.58 10.58 0 0 1-1.622-5.638c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.506 3.112a10.55 10.55 0 0 1 3.11 7.512c0 5.856-4.764 10.616-10.62 10.616zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.142.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.73-.984-2.37-.258-.622-.522-.538-.718-.548l-.612-.01c-.214 0-.558.08-.85.4-.292.32-1.116 1.092-1.116 2.662s1.144 3.088 1.304 3.302c.16.212 2.25 3.436 5.452 4.818.762.328 1.356.524 1.82.672.764.242 1.46.208 2.01.126.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/>
+    </svg>
+  </a>
+
+  <!-- سكربت عداد التحميلات -->
+  <script>
+    const NAMESPACE = 'integrated-tech-electronics';
+    const KEY = 'apk-downloads';
+    const countEl = document.getElementById('downloadCount');
+    const downloadBtn = document.getElementById('downloadAppBtn');
+
+    // جلب العدد الحالي عند فتح الصفحة
+    async function loadDownloadCount() {
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/`);
+        const data = await res.json();
+        countEl.textContent = data.count || 0;
+      } catch (e) {
+        countEl.textContent = '0';
+      }
+    }
+
+    // زيادة العداد عند الضغط على زر التحميل
+    downloadBtn.addEventListener('click', async () => {
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`);
+        const data = await res.json();
+        if (data.count !== undefined) {
+          countEl.textContent = data.count;
+        }
+      } catch (e) {
+        console.error('تعذر تحديث العداد');
+      }
+    });
+
+    loadDownloadCount();
+  </script>
+
+</body>
+</html>
